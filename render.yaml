@@ -21,4 +21,8 @@ services:
       - key: DB_NAME
         sync: false
       - key: DB_PORT
-        value: "3306"
+        value: "5432"
+      - key: DB_SSLMODE
+        value: "require"
+      - key: PYTHON_VERSION
+        value: "3.11.0"

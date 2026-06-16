@@ -10,7 +10,7 @@ def on_connect():
 
 
 @socketio.on('disconnect')
-def on_disconnect():\
+def on_disconnect():
     print('Cliente desconectado')
 
 
