@@ -65,7 +65,8 @@
     "eject": "react-app-rewired eject",
     "onelectron": "electron . && wait-on http://localhost:3000",
     "electron": "concurrently \"npm run start\" \"wait-on http://127.0.0.1:3000 && electron .\"",
-    "build": "electron-packager ./ --platform=win32 --arch=x64 --icon=public/icon_app.ico"
+    "build": "electron-packager ./ --platform=win32 --arch=x64 --icon=public/icon_app.ico",
+    "build:web": "react-app-rewired build"
   },
   "eslintConfig": {
     "extends": [

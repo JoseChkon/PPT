@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: ppt-api-server
+    env: python
+    region: oregon          # Cambia a "frankfurt" si prefieres Europa
+    plan: free
+    rootDir: PPTAPIServer   # Carpeta del backend dentro del repositorio
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --worker-class eventlet -w 1 index:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true   # Render genera un valor aleatorio seguro automáticamente
+      - key: FRONTEND_URL
+        value: "*"            # Cambia por la URL de tu frontend cuando lo tengas
+      - key: DB_HOST
+        sync: false           # Lo defines manualmente en el panel de Render
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_PORT
+        value: "3306"

@@ -36,3 +36,17 @@ PPTClient/node_modules
 PPTClient/env
 
 PPTAPIServer/environment
+
+# Python
+PPTAPIServer/__pycache__/
+PPTAPIServer/**/__pycache__/
+PPTAPIServer/*.pyc
+PPTAPIServer/.venv/
+PPTAPIServer/venv/
+PPTAPIServer/instance/uploads/
+
+# Archivos sensibles del backend — nunca subir al repo
+PPTAPIServer/.env
+
+# Build del frontend
+PPTClient/build/

@@ -1,10 +1,7 @@
 from flask_socketio import SocketIO, emit, join_room
 
-# Importa app desde index.py (asegúrate que no haya importaciones circulares)
-from index import app
-
-# Configuración del socketio con CORS
-socketio = SocketIO(app, cors_allowed_origins='*')
+# Importa app y socketio desde index.py
+from index import app, socketio
 
 
 @socketio.on('connect')
@@ -13,7 +10,7 @@ def on_connect():
 
 
 @socketio.on('disconnect')
-def on_disconnect():
+def on_disconnect():\
     print('Cliente desconectado')
 
 
@@ -31,7 +28,6 @@ def handle_send_message(data):
     text = data.get('text')
     timestamp = data.get('timestamp')
 
-    # Validar campos mínimos (opcional pero recomendable)
     if not all([sender, receiver, text, timestamp]):
         emit('error', {'msg': 'Datos incompletos en send_message'})
         return
@@ -42,7 +38,6 @@ def handle_send_message(data):
         "timestamp": timestamp,
     }
 
-    # Emitir solo al usuario receptor (room)
+    # Emitir al receptor y al remitente
     emit('receive_message', message, room=receiver)
-    # Opcional: emitir al remitente para confirmar recepción
     emit('receive_message', message, room=sender)
